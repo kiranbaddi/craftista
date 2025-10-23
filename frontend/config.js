@@ -1,7 +1,7 @@
 module.exports = 
 {
   "version": "1.0.0",	
-  "productsApiBaseUri": `${process.env.PRODUCTS_SERVICE_HOST}:${process.env.PRODUCTS_SERVICE_PORT}`,
-  "recommendationBaseUri": `${process.env.RECOMMENDATIONS_SERVICE_HOST}:${process.env.RECOMMENDATIONS_SERVICE_PORT}`,
-  "votingBaseUri": `${process.env.VOTING_SERVICE_HOST}:${process.env.VOTING_SERVICE_PORT}`
+  "productsApiBaseUri": `http://${process.env.PRODUCTS_HOST}:${process.env.PRODUCTS_PORT}`,
+  "recommendationBaseUri": `http://${process.env.RECOMMENDATIONS_HOST}:${process.env.RECOMMENDATIONS_PORT}`,
+  "votingBaseUri": `http://${process.env.VOTING_HOST}:${process.env.VOTING_PORT}`
 }
