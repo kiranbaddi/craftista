@@ -4,6 +4,5 @@ COPY . .
 RUN mvn clean package
 FROM openjdk:26-ea-3-jdk-slim-bookworm
 WORKDIR /app
-COPY --from=build /app/target/ /app/target
-EXPOSE 8080
+COPY --from=build /app/target/voting-*-SNAPSHOT.jar  /app/app.jar
 CMD ["java", "-jar", "app.jar"]
