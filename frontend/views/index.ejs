@@ -25,30 +25,28 @@
           <p id="loading-message">Loading origamis...</p>
         </section>
 
-        <aside class="system-info">
-            <h2>System Information</h2>
-            <p><strong>Hostname:</strong> <%= systemInfo.hostname %></p>
-            <p><strong>IP Address:</strong> <%= systemInfo.ipAddress %></p>
-            <p><strong>Running in Container:</strong> <%= systemInfo.isContainer ? 'Yes' : 'No' %></p>
-            <p><strong>Running on Kubernetes:</strong> <%= systemInfo.isKubernetes ? 'Yes' : 'No' %></p>
-        </aside>
-
         <section id="status" class="status-section">
-	  <h2>App Version</h2>
-	  <div class="version-circle">
-             <p><%= app_version %></p>
-          </div>
           <h2>Backend Services</h2>
           <div id="status-grid" class="status-grid">
             <!-- Status boxes will be appended here by script.js -->
           </div>
+          
+          <details class="system-info-collapsible">
+            <summary><h3>System Information</h3></summary>
+            <div class="system-info">
+              <p><strong>Hostname:</strong> <%= systemInfo.hostname %></p>
+              <p><strong>IP Address:</strong> <%= systemInfo.ipAddress %></p>
+              <p><strong>Running in Container:</strong> <%= systemInfo.isContainer ? 'Yes' : 'No' %></p>
+              <p><strong>Running on Kubernetes:</strong> <%= systemInfo.isKubernetes ? 'Yes' : 'No' %></p>
+            </div>
+          </details>
         </section>
 
     </main>
 
     <footer>
-        <p>Sample App created by School of Devops for DevOps Workshops.</p>
-        <p>&copy; <%= new Date().getFullYear() %> Initcron Systems Private Limited</p>
+        <p>App Version: <%= app_version %></p>
+        <p>Original Source code from School of Devops.</p>
     </footer>
 
 </body>
