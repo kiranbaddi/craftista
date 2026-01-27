@@ -36,6 +36,13 @@ services:
       - "8080:8080"
     networks:
       - craftista-network
+    environment:
+      PRODUCTS_HOST: $PRODUCTS_HOST
+      PRODUCTS_PORT: $PRODUCTS_PORT
+      RECOMMENDATIONS_HOST: $RECOMMENDATIONS_HOST
+      RECOMMENDATIONS_PORT: $RECOMMENDATIONS_PORT
+    depends_on:
+      - craftistadb
 
   products:
     build:
@@ -45,6 +52,24 @@ services:
       - "5900:5900"
     networks:
       - craftista-network
+  
+  craftistadb:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: craftista
+      POSTGRES_PASSWORD: craft1sta1345
+      POSTGRES_DB: craftista_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - craftista-network
 
 networks:
   craftista-network:
+
+volumes:
+  pgdata:
+    driver: local
+    
