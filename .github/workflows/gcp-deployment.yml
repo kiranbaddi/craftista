@@ -1,0 +1,40 @@
+name: Deploy to GCP
+
+on:
+  workflow_dispatch:
+    inputs:
+      yes:
+        description: Dummy
+        type: choice
+        options: ['Yes', 'No']
+        default: 'No'
+
+
+env:
+  project_no: '936739608118'
+  
+jobs:
+  setup:
+    name: Setup GCP 
+    runs-on: ubuntugcp-2204
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+    - id: 'auth'
+      uses: 'google-github-actions/auth@v2'
+      with:
+        workload_identity_provider: 'projects//locations/global/workloadIdentityPools/my-pool/providers/my-provider'
+        service_account: 'my-service-account@my-project.iam.gserviceaccount.com'
+
+    - name: 'Set up Cloud SDK'
+      uses: 'google-github-actions/setup-gcloud@v3'
+      with:
+        version: '>= 363.0.0'
+
+    - name: 'Use gcloud CLI'
+      run: 'gcloud info'
+
+
+
