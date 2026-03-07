@@ -3,7 +3,7 @@ const axios = require('axios');
 const router = express.Router();
 
 // Voting Service base URL
-const VOTING_SERVICE_BASE_URL = 'http://voting:3000';
+const VOTING_SERVICE_BASE_URL = `http://${process.env.VOTING_HOST || 'localhost'}:${process.env.VOTING_PORT || '8080'}`;
 
 // Vote for an Origami
 router.post('/:origamiId/vote', async (req, res, next) => {

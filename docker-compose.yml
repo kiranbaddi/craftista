@@ -7,13 +7,12 @@ services:
       dockerfile: Dockerfile
 
     environment:
-      PRODUCTS_HOST: $PRODUCTS_HOST
-      PRODUCTS_PORT: $PRODUCTS_PORT
-      RECOMMENDATIONS_HOST: $RECOMMENDATIONS_HOST
-      RECOMMENDATIONS_PORT: $RECOMMENDATIONS_PORT
-      VOTING_HOST: $VOTING_HOST
-      VOTING_PORT: $VOTING_PORT
-
+      PRODUCTS_HOST: products
+      PRODUCTS_PORT: 5900
+      RECOMMENDATIONS_HOST: recommendations
+      RECOMMENDATIONS_PORT: 9000
+      VOTING_HOST: voting
+      VOTING_PORT: 8080
     ports:
       - "3000:3000"
     networks:
@@ -32,8 +31,32 @@ services:
     build:
       context: ./voting
       dockerfile: Dockerfile
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: votingdb
+      POSTGRES_USER: voting_user
+      POSTGRES_PASSWORD: 50m3r@nd0mk!ll
+      PRODUCTS_HOST: products
+      PRODUCTS_PORT: 5900
     ports:
       - "8080:8080"
+    depends_on:
+      - postgres
+      - products
+    networks:
+      - craftista-network
+
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: votingdb
+      POSTGRES_USER: voting_user
+      POSTGRES_PASSWORD: 50m3r@nd0mk!ll
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - craftista-network
 
@@ -48,3 +71,6 @@ services:
 
 networks:
   craftista-network:
+
+volumes:
+  postgres_data:
